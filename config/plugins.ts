@@ -5,8 +5,12 @@ export default ({ env }) => ({
             providerOptions: {
                 sizeLimit: env.int('UPLOAD_SIZE_LIMIT', 500 * 1024 * 1024), // 500 MB (>= 300 MB)
             },
-            // optional: nonaktifkan thumbnail utk file raksasa
-            // breakpoints: {},
+            breakpoints: {
+                large: 4096,
+                medium: 2048,
+                small: 1024,
+                thumbnail: 512,
+            },
         },
     },
 

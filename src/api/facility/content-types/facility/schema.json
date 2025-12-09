@@ -24,11 +24,6 @@
       "type": "boolean",
       "default": false
     },
-    "category_functionality": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::category.category"
-    },
     "building_parent": {
       "type": "relation",
       "relation": "manyToOne",
@@ -60,7 +55,9 @@
             false
           ]
         }
-      }
+      },
+      "required": false,
+      "unique": false
     },
     "thumbnail_image": {
       "type": "media",

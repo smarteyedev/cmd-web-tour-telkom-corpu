@@ -4,20 +4,26 @@
   "info": {
     "singularName": "category",
     "pluralName": "categories",
-    "displayName": "Category"
+    "displayName": "Building Category"
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
-    "functionality": {
+    "category_name": {
       "type": "string",
       "required": true
     },
     "description": {
       "type": "text",
       "required": true
+    },
+    "buildings": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::building.building",
+      "inversedBy": "building_categories"
     }
   }
 }

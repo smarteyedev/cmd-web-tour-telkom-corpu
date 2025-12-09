@@ -386,6 +386,10 @@ export interface ApiBuildingBuilding extends Struct.CollectionTypeSchema {
   attributes: {
     background_360_image: Schema.Attribute.Media<'images'> &
       Schema.Attribute.Required;
+    building_categories: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::category.category'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -414,10 +418,14 @@ export interface ApiBuildingBuilding extends Struct.CollectionTypeSchema {
     name: Schema.Attribute.String & Schema.Attribute.Required;
     navigations: Schema.Attribute.Component<'asset.navigation', true>;
     publishedAt: Schema.Attribute.DateTime;
+    show_on_menu_panel: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     telkom_corpu_area_parent: Schema.Attribute.Relation<
       'manyToOne',
       'api::telkom-corpu-area.telkom-corpu-area'
     >;
+    thumbnail_image: Schema.Attribute.Media<'files' | 'images'>;
+    thumbnail_name: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -427,7 +435,7 @@ export interface ApiBuildingBuilding extends Struct.CollectionTypeSchema {
 export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   collectionName: 'categories';
   info: {
-    displayName: 'Category';
+    displayName: 'Building Category';
     pluralName: 'categories';
     singularName: 'category';
   };
@@ -435,11 +443,15 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    buildings: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::building.building'
+    >;
+    category_name: Schema.Attribute.String & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Text & Schema.Attribute.Required;
-    functionality: Schema.Attribute.String & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -518,10 +530,6 @@ export interface ApiFacilityFacility extends Struct.CollectionTypeSchema {
     building_parent: Schema.Attribute.Relation<
       'manyToOne',
       'api::building.building'
-    >;
-    category_functionality: Schema.Attribute.Relation<
-      'oneToOne',
-      'api::category.category'
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

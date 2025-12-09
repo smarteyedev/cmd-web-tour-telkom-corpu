@@ -61,6 +61,49 @@
       "type": "component",
       "component": "asset.navigation",
       "repeatable": true
+    },
+    "building_categories": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::category.category",
+      "mappedBy": "buildings"
+    },
+    "show_on_menu_panel": {
+      "type": "boolean",
+      "default": false
+    },
+    "thumbnail_name": {
+      "type": "string",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "show_on_menu_panel"
+            },
+            true
+          ]
+        }
+      },
+      "required": false
+    },
+    "thumbnail_image": {
+      "type": "media",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "show_on_menu_panel"
+            },
+            true
+          ]
+        }
+      },
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "files",
+        "images"
+      ]
     }
   }
 }
